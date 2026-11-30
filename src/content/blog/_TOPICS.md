@@ -63,3 +63,4 @@ Water heaters
 - [x] Tank vs. tankless vs. heat pump water heater: a quick guide
 - [x] Water heater expansion tanks and seismic straps: California code basics
 - [x] Gas to electric water heater: what changes in your home
+- [x] How often should you flush a water heater? Tank and tankless maintenance

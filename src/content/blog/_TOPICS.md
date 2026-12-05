@@ -21,6 +21,7 @@ Local keyword posts (city + service)
 - [x] Tiburon homes: quiet, efficient heating and cooling options
 - [x] Same-day water heater replacement in Sonoma and Marin
 - [x] Healdsburg heat pumps: comfort for hot summers and cold winter nights
+- [x] Heating and cooling an ADU in Santa Rosa: mini split options
 
 Napa and Solano expansion (link each post to its town page; about 1 in 3 posts for the first 3 months)
 - [x] AC replacement in Vacaville: sizing a system for 100-degree summers

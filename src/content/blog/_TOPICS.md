@@ -69,3 +69,4 @@ Water heaters
 - [x] Gas to electric water heater: what changes in your home
 - [x] How often should you flush a water heater? Tank and tankless maintenance
 - [x] Running out of hot water too fast? Common causes and fixes
+- [x] Why does my hot water smell like rotten eggs? Causes and fixes

@@ -331,6 +331,15 @@ async function getEstimateNumber(){
   } catch(e) {}
   S.estPending = false; if (S.step==="result") renderKeep();
 }
+// Meta cookies and the visitor's privacy choice, sent with the lead for server-side tracking (Meta Conversions API).
+// The server leaves the browser details out when the visitor opted out (cookie banner or Global Privacy Control).
+function metaSignals(){
+  const ck = n => { try { const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; } catch(e) { return null; } };
+  let consent = null;
+  try { const cb = window.parent && window.parent.Cookiebot; if (cb && cb.consent) consent = !!cb.consent.marketing; } catch(e) {}
+  const gpc = navigator.globalPrivacyControl === true;
+  return {fbp: ck("_fbp"), fbc: ck("_fbc"), consent: gpc ? false : consent, gpc};
+}
 // Tell the website page a lead happened (it passes this on to Google Tag Manager / the Meta Pixel).
 function notifyLead(r){
   if(window.parent===window) return;
@@ -358,6 +367,7 @@ function leadPayload(r, est, until){
     primary: pickT ? {system:first.title, option:`${pickT.label} - ${pickT.name}`, price:pickT.price, template:pickT.tpl} : null,
     addons: r.addons.filter(x=>S.addons.includes(x.id)).map(x=>({label:x.short||x.label, price:x.price})),
     existingAC: ducted() ? hasAC() : null, financing: plan().long, flags: r.flags, booked: !!S.bookedInfo, followUp: S.bookedInfo ? {kind:S.bookedInfo.kind, start:S.bookedInfo.start, with:S.bookedInfo.employee} : null,
+    meta: metaSignals(),
     source: ATTR
   };
 }
@@ -439,7 +449,7 @@ async function confirmBooking(){
     if(!(await ensureLead())) throw new Error("no lead");
     const r = quoteAll();
     const res = await fetch(api("/book"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
-      ...followIds(), kind:S.follow, start:pick.start, employee_id:pick.employee_id, phone:S.c.phone, summary:leadSummary(r, S.leadMeta.est, S.leadMeta.until)})});
+      ...followIds(), kind:S.follow, start:pick.start, employee_id:pick.employee_id, phone:S.c.phone, email:S.c.email, estimate_number:S.leadMeta.est, summary:leadSummary(r, S.leadMeta.est, S.leadMeta.until)})});
     const j = await res.json().catch(()=>({}));
     if(res.status===409){ S.booking = "taken"; S.slotPick = null; await loadSlots(S.follow); return; }
     if(!j.ok) throw new Error("book failed");

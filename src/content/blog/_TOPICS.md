@@ -54,6 +54,7 @@ Customer questions
 - [x] Why is my heat pump blowing cold air in winter? (defrost mode explained)
 - [x] Should you repair or replace your furnace? (winter guide)
 - [x] Best heat pump thermostat settings for winter
+- [x] SEER2 and HSPF2 ratings explained: what they mean for your heat pump or AC
 
 Rebates and programs (check current program pages before writing)
 - [x] TECH Clean California heat pump incentives: how they work

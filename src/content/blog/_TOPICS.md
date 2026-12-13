@@ -23,6 +23,7 @@ Local keyword posts (city + service)
 - [x] Healdsburg heat pumps: comfort for hot summers and cold winter nights
 - [x] Furnace repair in Petaluma: common winter problems and what to check first
 - [x] Heating and cooling an ADU in Santa Rosa: mini split options
+- [x] Duct repair and replacement in Rohnert Park and Cotati: signs your ducts are the problem
 
 Napa and Solano expansion (link each post to its town page; about 1 in 3 posts for the first 3 months)
 - [x] AC replacement in Vacaville: sizing a system for 100-degree summers

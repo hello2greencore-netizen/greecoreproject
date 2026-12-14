@@ -21,6 +21,8 @@ export function PrivacyChoicesLink({ className }: { className?: string }) {
     const cb = (window as PrivacyWindow).Cookiebot;
     if (cb?.renew) {
       e.preventDefault();
+      // The ads landing page hides Cookiebot's pop-up until the visitor asks for it.
+      document.documentElement.classList.add("gc-cb-open");
       cb.renew();
     }
     // Without Cookiebot (blocked or still loading) the link falls back to the privacy policy section.

@@ -147,9 +147,11 @@ export default function PrivacyPolicyPage() {
               Our website uses cookies and similar tools, including Google Analytics, Google Tag Manager, Google Ads,
               Microsoft Clarity, and the Meta Pixel (for Facebook and Instagram advertising), to understand how visitors
               use the site and to measure and improve our advertising. For example, when you finish our online estimate,
-              we may tell these tools that a request was made so we can see which ads work. For visitors in California
-              and the rest of the U.S., these cookies are on unless you opt out. You can turn off advertising cookies at
-              any time with the &quot;Do Not Sell or Share My Personal Information&quot; link at the bottom of every
+              we may tell these tools that a request was made so we can see which ads work. On our online estimate page
+              for ads (greencorehvac.com/instant-pricing), advertising cookies such as the Meta Pixel are on when the
+              page loads unless you opt out, and a short notice at the bottom of that page lets you opt out or change
+              your settings. On the rest of our site, our cookie banner asks first. You can turn off advertising cookies
+              at any time with the &quot;Do Not Sell or Share My Personal Information&quot; link at the bottom of every
               page, and you can also manage cookies in your browser settings, Google&apos;s ad settings, or your Facebook
               and Instagram ad preferences. We treat a Global Privacy Control (GPC) signal from your browser as a request
               to opt out of selling and sharing. Our site does not respond to browser &quot;Do Not Track&quot; signals.

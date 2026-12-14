@@ -38,12 +38,25 @@ function onOptOutPage() {
   return OPT_OUT_PAGES.some((p) => window.location.pathname.startsWith(p));
 }
 
+// The visitor's saved Cookiebot choice, read straight from its cookie so it's known before Cookiebot loads:
+// true/false for marketing, or null if they haven't answered yet.
+export function savedMarketingChoice(): boolean | null {
+  const m = document.cookie.match(/(?:^|; )CookieConsent=([^;]*)/);
+  if (!m) return null;
+  const v = decodeURIComponent(m[1]);
+  if (v === "-1" || v === "0") return false;
+  if (/marketing:\s*true/.test(v)) return true;
+  if (/marketing:\s*false/.test(v)) return false;
+  return null;
+}
+
 // Never with a GPC signal. Otherwise: the visitor allowed marketing cookies, or this is an opt-out page and
 // they haven't answered the cookie notice yet (answering "Do Not Sell or Share" turns marketing off).
 function allowed(w: PixelWindow) {
   if (gpcOn()) return false;
   if (w.Cookiebot?.consent?.marketing === true) return true;
-  return onOptOutPage() && !w.Cookiebot?.hasResponse;
+  if (!onOptOutPage() || w.Cookiebot?.hasResponse) return false;
+  return savedMarketingChoice() !== false;
 }
 
 // Meta's standard base code, written out so it only runs when allowed.

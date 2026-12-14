@@ -8,7 +8,8 @@
 // - "Cookie settings" opens Cookiebot's full settings box.
 // - A browser Global Privacy Control signal counts as an opt-out: no bar, no Pixel.
 // The rest of the site keeps the normal Cookiebot banner.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { savedMarketingChoice } from "@/components/tracking/MetaPixel";
 
 type CB = {
   hasResponse?: boolean;
@@ -30,7 +31,8 @@ export function QuickConsentBar() {
   useEffect(() => {
     const w = window as CBWindow;
     const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-    const update = () => setShow(!gpc && !w.Cookiebot?.hasResponse);
+    // Returning visitors who already answered never see the bar, even before Cookiebot finishes loading.
+    const update = () => setShow(!gpc && !w.Cookiebot?.hasResponse && savedMarketingChoice() === null);
     update();
     const events = ["CookiebotOnLoad", "CookiebotOnConsentReady", "CookiebotOnAccept", "CookiebotOnDecline"];
     events.forEach((e) => window.addEventListener(e, update));
@@ -61,6 +63,24 @@ export function QuickConsentBar() {
     setShow(false);
   };
 
+  // Cookiebot's implied-consent click handler stops clicks before they reach React's onClick, so the buttons
+  // get plain click listeners directly. These run first, before Cookiebot sees the click.
+  const okBtn = useRef<HTMLButtonElement>(null);
+  const optOutBtn = useRef<HTMLButtonElement>(null);
+  const settingsBtn = useRef<HTMLButtonElement>(null);
+  const handlers = useRef({ ok, optOut, settings });
+  handlers.current = { ok, optOut, settings };
+  useEffect(() => {
+    if (!show) return;
+    const pairs: [HTMLButtonElement | null, () => void][] = [
+      [okBtn.current, () => handlers.current.ok()],
+      [optOutBtn.current, () => handlers.current.optOut()],
+      [settingsBtn.current, () => handlers.current.settings()],
+    ];
+    pairs.forEach(([el, fn]) => el?.addEventListener("click", fn));
+    return () => pairs.forEach(([el, fn]) => el?.removeEventListener("click", fn));
+  }, [show]);
+
   return (
     <>
       <style>{HIDE_CSS}</style>
@@ -78,15 +98,15 @@ export function QuickConsentBar() {
               </a>
             </p>
             <div className="flex items-center gap-3">
-              <button type="button" onClick={optOut} className="text-xs text-muted underline sm:text-sm">
+              <button ref={optOutBtn} type="button" className="text-xs text-muted underline sm:text-sm">
                 Do Not Sell or Share My Personal Information
               </button>
-              <button type="button" onClick={settings} className="hidden text-sm text-muted underline sm:inline">
+              <button ref={settingsBtn} type="button" className="hidden text-sm text-muted underline sm:inline">
                 Cookie settings
               </button>
               <button
                 type="button"
-                onClick={ok}
+                ref={okBtn}
                 className="ml-auto rounded-full bg-brand-600 px-6 py-2 text-sm font-bold text-white hover:bg-brand-700"
               >
                 OK

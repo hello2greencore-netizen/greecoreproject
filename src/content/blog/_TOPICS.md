@@ -56,6 +56,7 @@ Customer questions
 - [x] Should you repair or replace your furnace? (winter guide)
 - [x] Best heat pump thermostat settings for winter
 - [x] SEER2 and HSPF2 ratings explained: what they mean for your heat pump or AC
+- [x] How long does a heat pump last? Signs it's time to replace yours
 
 Rebates and programs (check current program pages before writing)
 - [x] TECH Clean California heat pump incentives: how they work

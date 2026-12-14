@@ -1,8 +1,9 @@
 "use client";
 
 // Meta Pixel for our Meta ads partner (Knauer AI, set up Nov 28, 2026). Renders nothing.
-// - California opt-out model (Dec 2026): Cookiebot allows marketing cookies by default, and the visitor can
-//   turn them off with the footer "Do Not Sell or Share" link. We follow Cookiebot's marketing consent.
+// - Most of the site: loads only after the visitor allows marketing cookies in the Cookiebot banner.
+// - Meta ads landing page (/instant-pricing): California opt-out model. Loads right away unless the visitor
+//   opted out (the small notice bar or the footer "Do Not Sell or Share" link).
 // - A browser Global Privacy Control signal always counts as an opt-out: the Pixel never loads.
 // - If a visitor opts out after the Pixel loaded, Meta consent is revoked and no more events are sent.
 // - PageView on every page, Lead when the estimator shows prices, Schedule when a call or visit is booked.
@@ -23,7 +24,7 @@ type FbqFn = {
 type PixelWindow = Window & {
   fbq?: FbqFn;
   _fbq?: FbqFn;
-  Cookiebot?: { consent?: { marketing?: boolean } };
+  Cookiebot?: { hasResponse?: boolean; consent?: { marketing?: boolean } };
 };
 type EstimatorMessage = { type?: string; value?: number; currency?: string; estimate?: string };
 
@@ -31,9 +32,18 @@ function gpcOn() {
   return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 
-// True only when the visitor hasn't opted out (Cookiebot) and the browser isn't sending GPC.
+// Pages that use the opt-out model (ad traffic only).
+const OPT_OUT_PAGES = ["/instant-pricing"];
+function onOptOutPage() {
+  return OPT_OUT_PAGES.some((p) => window.location.pathname.startsWith(p));
+}
+
+// Never with a GPC signal. Otherwise: the visitor allowed marketing cookies, or this is an opt-out page and
+// they haven't answered the cookie notice yet (answering "Do Not Sell or Share" turns marketing off).
 function allowed(w: PixelWindow) {
-  return !gpcOn() && w.Cookiebot?.consent?.marketing === true;
+  if (gpcOn()) return false;
+  if (w.Cookiebot?.consent?.marketing === true) return true;
+  return onOptOutPage() && !w.Cookiebot?.hasResponse;
 }
 
 // Meta's standard base code, written out so it only runs when allowed.
@@ -70,19 +80,19 @@ export function MetaPixel() {
 
   useEffect(() => {
     const w = window as PixelWindow;
-    const start = () => {
-      if (!allowed(w)) return;
+    // Runs on load and whenever the visitor's cookie choice changes.
+    const sync = () => {
+      if (!allowed(w)) {
+        if (ready.current) w.fbq?.("consent", "revoke");
+        return;
+      }
       if (ready.current) {
-        // Opted back in after opting out.
         w.fbq?.("consent", "grant");
         return;
       }
       ready.current = true;
       loadPixel(w);
       w.fbq?.("track", "PageView");
-    };
-    const stop = () => {
-      if (ready.current && !allowed(w)) w.fbq?.("consent", "revoke");
     };
     // The estimator (an iframe on our own site) posts these when prices show and when a call or visit is booked.
     const onMessage = (e: MessageEvent) => {
@@ -96,14 +106,12 @@ export function MetaPixel() {
         track(w, "Schedule", {}, lastEstimate.current || undefined);
       }
     };
-    start();
-    const consentEvents = ["CookiebotOnLoad", "CookiebotOnConsentReady", "CookiebotOnAccept"];
-    consentEvents.forEach((name) => window.addEventListener(name, start));
-    window.addEventListener("CookiebotOnDecline", stop);
+    sync();
+    const consentEvents = ["CookiebotOnLoad", "CookiebotOnConsentReady", "CookiebotOnAccept", "CookiebotOnDecline"];
+    consentEvents.forEach((name) => window.addEventListener(name, sync));
     window.addEventListener("message", onMessage);
     return () => {
-      consentEvents.forEach((name) => window.removeEventListener(name, start));
-      window.removeEventListener("CookiebotOnDecline", stop);
+      consentEvents.forEach((name) => window.removeEventListener(name, sync));
       window.removeEventListener("message", onMessage);
     };
   }, []);

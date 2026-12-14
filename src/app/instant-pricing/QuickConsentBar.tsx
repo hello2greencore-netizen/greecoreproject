@@ -44,8 +44,15 @@ export function QuickConsentBar() {
     (window as CBWindow).Cookiebot?.submitCustomConsent?.(true, true, true);
     setShow(false);
   };
+  // Cookiebot counts any click as consent while the visitor hasn't answered yet (implied consent), and that
+  // can land right after our opt-out. So we record the opt-out again a moment later to make sure it sticks.
   const optOut = () => {
-    (window as CBWindow).Cookiebot?.submitCustomConsent?.(true, false, false);
+    const submit = () => (window as CBWindow).Cookiebot?.submitCustomConsent?.(true, false, false);
+    submit();
+    window.setTimeout(submit, 400);
+    window.setTimeout(() => {
+      if ((window as CBWindow).Cookiebot?.consent?.marketing) submit();
+    }, 1500);
     setShow(false);
   };
   const settings = () => {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/layout/Logo";
+import { PrivacyChoicesLink } from "@/components/layout/PrivacyChoicesLink";
 import { FallScene } from "@/components/seasonal/ThanksgivingDecor";
 import { footerNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
@@ -83,9 +84,13 @@ export function Footer() {
             <Link href="/privacy-policy" className="hover:text-white">
               Privacy Policy
             </Link>
+            <Link href="/privacy-policy#notice-at-collection" className="hover:text-white">
+              Notice at Collection
+            </Link>
             <Link href="/terms-of-service" className="hover:text-white">
               Terms of Service
             </Link>
+            <PrivacyChoicesLink className="hover:text-white" />
           </div>
         </div>
       </Container>

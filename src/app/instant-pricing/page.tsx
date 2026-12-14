@@ -7,6 +7,8 @@ import { testimonials } from "@/data/testimonials";
 import { reviewTowns } from "@/data/reviewPlacements";
 import EstimatorFrame from "../instant-estimate/EstimatorFrame";
 import LandingIntro from "./LandingIntro";
+import { PrivacyChoicesLink } from "@/components/layout/PrivacyChoicesLink";
+import { QuickConsentBar } from "./QuickConsentBar";
 
 // Ads landing page for paid social (Meta) campaigns. Same estimator as /instant-estimate, but with no
 // site menu, and hidden from search engines so it doesn't compete with the organic page.
@@ -296,20 +298,27 @@ export default function InstantPricingPage() {
         </Container>
       </section>
 
-      {/* Minimal footer: required links only. */}
+      {/* Minimal footer: required links only (including the California opt-out link). */}
       <footer className="bg-brand-900 text-white/70">
         <Container size="xl" className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-sm">
           <p>&copy; {new Date().getFullYear()} Green Core Heating &amp; Air Inc. {siteConfig.license}.</p>
-          <nav className="flex gap-4">
+          <nav className="flex flex-wrap gap-x-4 gap-y-2">
             <a href="/privacy-policy" target="_blank" rel="noopener" className="hover:text-white">
               Privacy Policy
+            </a>
+            <a href="/privacy-policy#notice-at-collection" target="_blank" rel="noopener" className="hover:text-white">
+              Notice at Collection
             </a>
             <a href="/terms-of-service" target="_blank" rel="noopener" className="hover:text-white">
               Terms of Service
             </a>
+            <PrivacyChoicesLink className="hover:text-white" />
           </nav>
         </Container>
       </footer>
+
+      {/* Small opt-out cookie notice for ad visitors (replaces Cookiebot's big pop-up on this page only). */}
+      <QuickConsentBar />
     </div>
   );
 }

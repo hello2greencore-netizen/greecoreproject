@@ -336,7 +336,13 @@ async function getEstimateNumber(){
 function metaSignals(){
   const ck = n => { try { const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; } catch(e) { return null; } };
   let consent = null;
-  try { const cb = window.parent && window.parent.Cookiebot; if (cb && cb.consent) consent = !!cb.consent.marketing; } catch(e) {}
+  try {
+    const P = window.parent, cb = P && P.Cookiebot;
+    // Our Meta ads landing page uses the opt-out model: consent unless the visitor has answered "no".
+    const optOutPage = P !== window && String(P.location.pathname).indexOf("/instant-pricing") === 0;
+    if (cb && cb.consent) consent = !!cb.consent.marketing || (optOutPage && !cb.hasResponse);
+    else if (optOutPage) consent = true;
+  } catch(e) {}
   const gpc = navigator.globalPrivacyControl === true;
   return {fbp: ck("_fbp"), fbc: ck("_fbc"), consent: gpc ? false : consent, gpc};
 }

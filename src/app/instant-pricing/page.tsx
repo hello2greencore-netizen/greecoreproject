@@ -8,6 +8,7 @@ import { reviewTowns } from "@/data/reviewPlacements";
 import EstimatorFrame from "../instant-estimate/EstimatorFrame";
 import LandingIntro from "./LandingIntro";
 import { PrivacyChoicesLink } from "@/components/layout/PrivacyChoicesLink";
+import { QuickConsentBar } from "./QuickConsentBar";
 
 // Ads landing page for paid social (Meta) campaigns. Same estimator as /instant-estimate, but with no
 // site menu, and hidden from search engines so it doesn't compete with the organic page.
@@ -315,6 +316,9 @@ export default function InstantPricingPage() {
           </nav>
         </Container>
       </footer>
+
+      {/* Small opt-out cookie notice for ad visitors (replaces Cookiebot's big pop-up on this page only). */}
+      <QuickConsentBar />
     </div>
   );
 }

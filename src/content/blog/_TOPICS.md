@@ -38,6 +38,7 @@ Napa and Solano expansion (link each post to its town page; about 1 in 3 posts f
 - [x] Heating and cooling Benicia's historic homes
 - [x] Same-day water heater replacement in Napa and Solano
 - [x] AC tune-up before summer: a Solano County checklist
+- [x] Furnace replacement in north Vallejo: gas furnace or heat pump?
 
 Customer questions
 - [x] How long does a heat pump installation take?

@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
 
-    // Comfort Club maintenance plans
+    // Core Club maintenance plans
     { url: `${base}/hvac-maintenance-plans`, changeFrequency: "monthly", priority: 0.85 },
 
     // Dedicated repair pages

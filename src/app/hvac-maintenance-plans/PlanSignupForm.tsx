@@ -80,7 +80,7 @@ export function PlanSignupForm({ plans, phone, phoneHref }: { plans: SignupPlan[
   if (status === "success") {
     return (
       <div className="rounded-2xl border border-brand-200 bg-brand-50 p-8 text-center" role="status">
-        <p className="font-display text-2xl font-bold text-brand-900">Thanks for signing up for the Comfort Club!</p>
+        <p className="font-display text-2xl font-bold text-brand-900">Thanks for signing up for the Core Club!</p>
         <p className="mx-auto mt-3 max-w-xl text-muted">
           Our office will follow up to finalize the steps and schedule your services. Questions? Call <a href={phoneHref} className="font-semibold text-brand-700">{phone}</a>.
         </p>

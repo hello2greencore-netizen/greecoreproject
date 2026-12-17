@@ -18,7 +18,7 @@ import { PlanSignupForm } from "./PlanSignupForm";
 export const metadata = buildMetadata({
   title: "HVAC & Water Heater Maintenance Plans | Core Club",
   description:
-    "The Core Club maintenance plans from Green Core from $16.59/month for furnaces, AC, heat pumps, mini splits and tankless water heaters. Tune-ups, priority scheduling and repair savings in Sonoma, Marin, Napa and Solano.",
+    "Core Club maintenance plans by Green Core, from $16.59/month for furnaces, AC, heat pumps, mini splits and tankless water heaters. Tune-ups, priority scheduling and repair savings in Sonoma, Marin, Napa and Solano.",
   path: "/hvac-maintenance-plans",
   image: "/images/services/mini-splits.jpg",
 });

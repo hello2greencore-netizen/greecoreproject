@@ -84,7 +84,7 @@ export function ServiceTypePage({ type: t }: { type: ServiceType }) {
           <Container size="md">
             <div className="flex flex-col gap-4 rounded-2xl border-2 border-brand-600 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">Save with the Comfort Club</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">Save with the Core Club</p>
                 <p className="mt-2 font-display text-xl font-bold text-foreground">Maintenance plans from $16.59 a month</p>
                 <p className="mt-1 text-sm text-muted">
                   Tune-ups on our calendar, priority scheduling, a lower or waived diagnostic fee and repair discounts.

@@ -1,4 +1,4 @@
-// Comfort Club sign-up requests from /hvac-maintenance-plans.
+// Core Club sign-up requests from /hvac-maintenance-plans.
 // Emails the office (same Resend setup and inbox as the contact form). The office then adds the
 // plan in Housecall Pro and sends the agreement and payment link. No payment is taken here.
 
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
   ];
 
   const text = [
-    "New Comfort Club sign-up - Green Core Heating & Air",
+    "New Core Club sign-up - Green Core Heating & Air",
     "",
     "Next step: add the plan to this customer in Housecall Pro and send the agreement and payment link.",
     "",
@@ -104,7 +104,7 @@ export async function POST(request: Request) {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e3e8e4; border-radius: 16px; overflow: hidden;">
       <div style="background: #123f25; color: #ffffff; padding: 20px 24px;">
-        <div style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #b1e4bd;">Comfort Club</div>
+        <div style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #b1e4bd;">Core Club</div>
         <div style="font-size: 22px; font-weight: 700; margin-top: 4px;">New plan sign-up: ${escapeHtml(plans.join(", "))}</div>
       </div>
       <div style="padding: 20px 24px;">
@@ -128,7 +128,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from: fromEmail,
       to: [toEmail],
-      subject: `Comfort Club sign-up: ${plans.join(", ")} - ${name}`,
+      subject: `Core Club sign-up: ${plans.join(", ")} - ${name}`,
       reply_to: email,
       text,
       html,

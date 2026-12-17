@@ -233,7 +233,7 @@ export default function GuidesIndexPage() {
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><Icon name="calendar" /></span>
               <div>
                 <h3 className="font-display text-xl font-bold text-foreground">Rather not keep track?</h3>
-                <p className="mt-1 text-muted">Our Comfort Club maintenance plans put your tune-ups on our calendar, so they happen before the season, not after something breaks.</p>
+                <p className="mt-1 text-muted">Our Core Club maintenance plans put your tune-ups on our calendar, so they happen before the season, not after something breaks.</p>
               </div>
             </div>
             <Link href="/hvac-maintenance-plans" className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-brand-700 px-5 py-3 font-display text-sm font-bold text-white transition-colors hover:bg-brand-800 sm:self-center">

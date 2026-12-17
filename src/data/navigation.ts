@@ -13,6 +13,7 @@ export const primaryNav: NavLink[] = [
       { label: "Repair", href: "/hvac-repair" },
       { label: "Installation", href: "/hvac-installation" },
       { label: "Maintenance", href: "/hvac-maintenance" },
+      { label: "Maintenance Plans", href: "/hvac-maintenance-plans" },
     ],
   },
   {
@@ -105,6 +106,7 @@ export const footerNav = {
     { label: "Repair", href: "/hvac-repair" },
     { label: "Installation", href: "/hvac-installation" },
     { label: "Maintenance", href: "/hvac-maintenance" },
+    { label: "Maintenance Plans", href: "/hvac-maintenance-plans" },
     { label: "Heat Pumps", href: "/services/heat-pumps" },
     { label: "Air Conditioning", href: "/services/air-conditioning" },
     { label: "Furnaces", href: "/services/furnaces" },

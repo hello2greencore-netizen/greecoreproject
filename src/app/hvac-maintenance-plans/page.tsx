@@ -18,7 +18,7 @@ import { PlanSignupForm } from "./PlanSignupForm";
 export const metadata = buildMetadata({
   title: "HVAC & Water Heater Maintenance Plans | Core Club",
   description:
-    "Green Core's Core Club maintenance plans from $16.59/month for furnaces, AC, heat pumps, mini splits and tankless water heaters. Tune-ups, priority scheduling and repair savings in Sonoma, Marin, Napa and Solano.",
+    "The Core Club maintenance plans from Green Core from $16.59/month for furnaces, AC, heat pumps, mini splits and tankless water heaters. Tune-ups, priority scheduling and repair savings in Sonoma, Marin, Napa and Solano.",
   path: "/hvac-maintenance-plans",
   image: "/images/services/mini-splits.jpg",
 });
@@ -165,7 +165,7 @@ const steps = [
 
 const faqs = [
   {
-    question: "What is the Green Core Core Club?",
+    question: "What is the Core Club?",
     answer:
       "The Core Club is Green Core Heating & Air's set of maintenance plans. Plans start at $16.59 a month and include scheduled tune-ups for your furnace, AC, heat pump, mini splits or tankless water heater, plus member perks like priority scheduling, a lower or waived diagnostic fee and repair discounts.",
   },
@@ -272,7 +272,7 @@ export default function MaintenancePlansPage() {
 
       {/* 1. Hero (matches the one-sheet's green header) */}
       <Hero
-        eyebrow="The Green Core Core Club"
+        eyebrow="The Core Club by Green Core"
         title="HVAC & Water Heater Maintenance Plans"
         description="We'll keep your system tuned, safe and ready for every season, so you can stop thinking about it. Plans from $16.59 a month across Sonoma, Marin, Napa and Solano."
         image="/images/services/mini-splits.jpg"
@@ -283,7 +283,7 @@ export default function MaintenancePlansPage() {
       />
 
       {/* 2. Short answer: what Google and AI tools quote */}
-      <AnswerBox answer="Green Core's Core Club maintenance plans start at $16.59 a month. Furnace, AC and heat pump plans are $16.99, $25.99 or $38.99 a month and include one or two tune-ups a year, a lower or waived diagnostic fee, 5% to 10% off repairs and priority or guaranteed scheduling. We also offer plans for ductless mini splits and tankless water heaters across Sonoma, Marin, Napa and Solano counties." />
+      <AnswerBox answer="The Core Club maintenance plans from Green Core start at $16.59 a month. Furnace, AC and heat pump plans are $16.99, $25.99 or $38.99 a month and include one or two tune-ups a year, a lower or waived diagnostic fee, 5% to 10% off repairs and priority or guaranteed scheduling. We also offer plans for ductless mini splits and tankless water heaters across Sonoma, Marin, Napa and Solano counties." />
 
       {/* 3. Four benefit tiles (from the one-sheet) */}
       <section className="pt-12">

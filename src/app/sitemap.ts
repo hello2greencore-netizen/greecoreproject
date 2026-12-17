@@ -35,6 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
 
+    // Comfort Club maintenance plans
+    { url: `${base}/hvac-maintenance-plans`, changeFrequency: "monthly", priority: 0.85 },
+
     // Dedicated repair pages
     ...["ac-repair", "furnace-repair"].map((slug) => ({
       url: `${base}/services/${slug}`,

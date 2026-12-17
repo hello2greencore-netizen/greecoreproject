@@ -79,6 +79,28 @@ export function ServiceTypePage({ type: t }: { type: ServiceType }) {
 
       {d && <AnswerBox answer={d.answer} />}
 
+      {t.kind === "maintenance" && (
+        <section className="pt-10">
+          <Container size="md">
+            <div className="flex flex-col gap-4 rounded-2xl border-2 border-brand-600 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">Save with the Comfort Club</p>
+                <p className="mt-2 font-display text-xl font-bold text-foreground">Maintenance plans from $16.59 a month</p>
+                <p className="mt-1 text-sm text-muted">
+                  Tune-ups on our calendar, priority scheduling, a lower or waived diagnostic fee and repair discounts.
+                </p>
+              </div>
+              <Link
+                href="/hvac-maintenance-plans"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-xl bg-brand-900 px-5 text-sm font-semibold text-white hover:bg-brand-800 sm:self-center"
+              >
+                Compare plans
+              </Link>
+            </div>
+          </Container>
+        </section>
+      )}
+
       <section className="py-16 sm:py-20 lg:py-24">
         <Container size="md">
           <RevealGroup className="space-y-5 text-base leading-relaxed text-muted sm:text-lg" stagger={0.06}>

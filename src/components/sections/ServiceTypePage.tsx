@@ -18,6 +18,8 @@ import { LocalReviews } from "@/components/sections/LocalReviews";
 import { serviceReviews } from "@/data/reviewPlacements";
 import { AnswerBox, ComparisonTableSection, ContentSections } from "@/components/sections/ServiceDepth";
 import { buildMetadata } from "@/lib/seo";
+import { FinancingBanner } from "@/components/sections/FinancingBanner";
+import { financingFaq } from "@/data/financing";
 
 export function serviceTypeMetadata(t: ServiceType): Metadata {
   return buildMetadata({
@@ -37,6 +39,10 @@ export function ServiceTypePage({ type: t }: { type: ServiceType }) {
     ...(d?.faqs ?? []),
     ...(t.kind === "installation"
       ? [
+          {
+            question: financingFaq.question,
+            answer: financingFaq.answer,
+          },
           {
             question: "Can I get an installation estimate online?",
             answer:
@@ -213,6 +219,8 @@ export function ServiceTypePage({ type: t }: { type: ServiceType }) {
           </p>
         </Container>
       </section>
+
+      {t.kind === "installation" && <FinancingBanner source="hvac_installation" />}
 
       <FAQSection faqs={faqs} />
       <CTASection />

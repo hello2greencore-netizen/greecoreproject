@@ -6,6 +6,7 @@ import { AwardSection } from "@/components/sections/AwardSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { MapSection } from "@/components/sections/MapSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { FinancingBanner } from "@/components/sections/FinancingBanner";
 import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -35,6 +36,7 @@ export default function HomePage() {
       <AwardSection />
       <TestimonialsSection />
       <MapSection background="white" linkTowns />
+      <FinancingBanner source="homepage" />
       <CTASection />
     </>
   );

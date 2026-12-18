@@ -14,6 +14,7 @@ export const primaryNav: NavLink[] = [
       { label: "Installation", href: "/hvac-installation" },
       { label: "Maintenance", href: "/hvac-maintenance" },
       { label: "Maintenance Plans", href: "/hvac-maintenance-plans" },
+      { label: "Financing", href: "/financing" },
     ],
   },
   {
@@ -99,6 +100,7 @@ export const footerNav = {
     { label: "Our Work", href: "/our-work" },
     { label: "Homeowner Guides", href: "/guides" },
     { label: "Specials", href: "/specials" },
+    { label: "Financing", href: "/financing" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ],

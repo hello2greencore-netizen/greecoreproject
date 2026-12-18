@@ -38,6 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Core Club maintenance plans
     { url: `${base}/hvac-maintenance-plans`, changeFrequency: "monthly", priority: 0.85 },
 
+    // Financing
+    { url: `${base}/financing`, changeFrequency: "monthly", priority: 0.8 },
+
     // Dedicated repair pages
     ...["ac-repair", "furnace-repair"].map((slug) => ({
       url: `${base}/services/${slug}`,

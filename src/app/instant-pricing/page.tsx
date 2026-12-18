@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const trustPoints = [
   { title: "Best of the North Bay 2026", text: "From the North Bay Bohemian", icon: "trophy" },
   { title: "Family-owned", text: "Local team based in Petaluma", icon: "home" },
-  { title: "0% financing", text: "For 21 months, on approved credit", icon: "percent" },
+  { title: "0% financing available", text: "Ask for details. On approved credit", icon: "percent" },
 ] as const;
 
 // The same service area the estimator accepts (by ZIP code).

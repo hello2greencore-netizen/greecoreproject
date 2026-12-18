@@ -17,6 +17,8 @@ import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { LocalReviews } from "@/components/sections/LocalReviews";
 import { serviceReviews } from "@/data/reviewPlacements";
 import { AnswerBox, ComparisonTableSection, ContentSections, TownLinks } from "@/components/sections/ServiceDepth";
+import { FinancingBanner } from "@/components/sections/FinancingBanner";
+import { financingFaq } from "@/data/financing";
 import { buildMetadata } from "@/lib/seo";
 
 /** Service pages that link to a dedicated repair page. */
@@ -121,10 +123,11 @@ export default async function ServicePage(
   const label = service.shortName ?? service.name;
   const baseFaqs = details?.faqs ?? service.faqs;
   const estimateFaq = onlineEstimateFaqs[service.slug];
-  const faqs =
+  const withEstimate =
     estimateFaq && !baseFaqs.some((f) => /online/i.test(f.question))
       ? [...baseFaqs, estimateFaq]
       : baseFaqs;
+  const faqs = withEstimate.some((f) => /financ/i.test(f.question)) ? withEstimate : [...withEstimate, financingFaq];
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -284,6 +287,8 @@ export default async function ServicePage(
           </Container>
         </section>
       )}
+
+      <FinancingBanner source={`service_${service.slug}`} />
 
       <FAQSection faqs={faqs} title={`${label} questions, answered`} />
 

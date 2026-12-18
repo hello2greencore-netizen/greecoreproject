@@ -64,6 +64,12 @@ export default function EstimatorFrame() {
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: "estimator_booking", booking_type: d.kind || "visit" });
       }
+      if (d?.type === "gc-estimator-financing") {
+        // The customer clicked "See my financing options" (opens Hearth in a new tab).
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event: "financing_click", financing_source: "estimator" });
+      }
       if (d?.type === "gc-estimator-top" && frame) {
         // New step: bring the top of the estimator back into view.
         const top = frame.getBoundingClientRect().top + window.scrollY - 96; // clear the sticky header

@@ -118,6 +118,10 @@ input:focus-visible{outline:3px solid var(--green);outline-offset:1px;border-col
 .plan{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
 .plan[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--surface)}
 .plan:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.fin-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.fin-cta .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.fin-cta span{font-size:13.5px;color:var(--muted)}
+.fin-disc{margin-top:10px}
 .mo-sub{font-size:12px;color:var(--muted)}
 .pickadd{cursor:pointer;align-items:flex-start}
 .pickadd input{margin-top:3px;accent-color:var(--green);flex:none}
@@ -299,13 +303,15 @@ function position(a){
 const hasAC = () => S.a.current==="gas_ac" || S.a.ac==="yes";
 // Financing plans. Monthly = standard loan payment: P × r ÷ (1 − (1 + r)^−n), r = APR ÷ 12. Checked against lender samples on $18,000.
 const PLANS = [
-  {id:"0",  short:"0% · 21 mo", long:"0% APR for 21 months", apr:0, n:21},
+  {id:"0",  short:"0% example · 21 mo", long:"0% APR for 21 months (example)", apr:0, n:21},
   {id:"36", short:"3 years", long:"3 years at 8.99% APR", apr:8.99, n:36},
   {id:"60", short:"5 years", long:"5 years at 10.49% APR", apr:10.49, n:60},
   {id:"84", short:"7 years", long:"7 years at 6.99% APR", apr:6.99, n:84},
   {id:"none", short:"No financing, pay in full", long:"Paying in full, no financing", none:true}
 ];
 const plan = () => PLANS.find(p=>p.id===S.plan) || PLANS[0];
+// Green Core's Hearth financing application link (Hearth > Marketing tools > Financing web tools).
+const FIN_URL = "https://l.gethearth.com/v1/r/r4wxuHCL";
 const SUBMIT_URL = "https://green-core-estimator.tony-ac7.workers.dev";
 const BOOK_URL = "https://book.housecallpro.com/book/Green-Core-Heating--Air-Inc/d68ef1da956043458b2e0244b795dd66?v2=true";
 const openBooking = () => window.open(BOOK_URL, "_blank", "noopener");
@@ -1013,8 +1019,10 @@ function renderResult(){
     </section>`).join("")}
     <p class="disc">Estimated prices based on your answers, not a final quote. Your final price is confirmed after a free visit or photo review.<span class="meta">${r.posNote?`<span>${r.posNote}</span>`:""}<span>Estimate ${S.estPending ? "number coming up" : est}</span><span>Valid through ${fmt(until)}</span><span>ZIP ${esc(S.zip)}</span></span></p>
     ${r.cross?`<p class="note">${r.cross}</p>`:""}`)}
-    ${stepCard(2, "fin-h", "Pay over time", "Pick a plan and the monthly payments in step 1 update, or choose no financing if you'd rather pay in full. Financing is on approved credit.", `
-      <div class="plans" role="group" aria-label="Monthly payment options">${PLANS.map(p=>`<button class="plan" data-plan="${p.id}" aria-pressed="${plan().id===p.id}">${p.short}${p.apr?` · ${p.apr}%`:""}</button>`).join("")}</div>`)}
+    ${stepCard(2, "fin-h", "Pay over time", "Pick a plan to see sample monthly payments in step 1, or choose no financing if you'd rather pay in full. 0% financing options are available on approved credit.", `
+      <div class="plans" role="group" aria-label="Monthly payment options">${PLANS.map(p=>`<button class="plan" data-plan="${p.id}" aria-pressed="${plan().id===p.id}">${p.short}${p.apr?` · ${p.apr}%`:""}</button>`).join("")}</div>
+      <div class="fin-cta"><a class="btn" id="fin-link" href="${FIN_URL}" target="_blank" rel="noopener">See my financing options</a><span>Opens our financing partner, Hearth, in a new tab.</span></div>
+      <p class="disc fin-disc">Monthly payments shown are examples only. APR and term are set by our financing partner, depend on credit approval and what's available when you apply, and may differ from what's shown.</p>`)}
     ${nextSteps(r)}
     <h2 class="more-h">Good to know</h2>
     <div class="cols">
@@ -1029,13 +1037,15 @@ function renderResult(){
       <p>Estimated prices include the equipment shown, a standard installation, removal of old equipment, and startup. Heating and cooling prices assume up to 50 feet of refrigerant line set and that existing control wiring, ductwork, and electrical service can be reused. Water heater prices assume the new unit goes in the same spot as the old one. Upgrades are subject to compatibility with your equipment and install conditions.</p>
       <p>Not included unless shown on your final quote:</p>
       <ul><li>Ductwork repair, modification, or replacement</li><li>Electrical work, including new circuits, outlets, panel upgrades, or service changes</li><li>Line sets longer than 50 feet</li><li>Control (thermostat) wiring repair or replacement</li><li>Changes needed to fit equipment in the available space or meet clearances</li><li>Limited or difficult access to attics, crawlspaces, roofs, or equipment locations</li><li>Crane or lift fees</li><li>Permit fees and any required inspections</li><li>Conditions we can't see or confirm online, including code corrections, damage, or hazardous materials</li></ul>
-      <p>Estimate valid for 14 days. *Financing is subject to credit approval; monthly payments are estimates only.</p>
+      <p>Estimate valid for 14 days. *Financing is subject to credit approval. Monthly payments are examples only; APR and term are set by our financing partner and depend on what's available when you apply.</p>
     </section>`, true);
   document.querySelectorAll("[data-eff]").forEach(b => b.onclick = () => { S.effs[b.dataset.for]=+b.dataset.eff; const y=window.scrollY; renderResult(); window.scrollTo({top:y}); });
   if(!S.leadMeta){ S.leadMeta = {est, until: fmt(until)}; S.leadTimer = setTimeout(flushLead, 120000); getEstimateNumber().then(() => notifyLead(r)); }
   document.querySelectorAll("[data-tstat]").forEach(s => { s.onclick = e => e.stopPropagation(); s.onchange = () => { S.tstatModel = s.value; const y=window.scrollY; renderResult(); window.scrollTo({top:y}); }; });
   document.querySelectorAll("[data-add]").forEach(c => c.onchange = () => { const id=c.dataset.add; S.addons = c.checked ? [...S.addons, id] : S.addons.filter(x=>x!==id); const y=window.scrollY; renderResult(); window.scrollTo({top:y}); });
   document.querySelectorAll("[data-plan]").forEach(b => b.onclick = () => { S.plan=b.dataset.plan; S.planTouched=true; const y=window.scrollY; renderResult(); window.scrollTo({top:y}); });
+  const fin = document.getElementById("fin-link");
+  if(fin) fin.onclick = () => { if(window.parent!==window) try { window.parent.postMessage({type:"gc-estimator-financing"}, location.origin); } catch(e) {} };
   document.querySelectorAll("[data-choose]").forEach(btn => btn.onclick = () => { const [sys,k] = btn.dataset.choose.split("|"); S.choice = {sys,k}; S.choiceMade = true; renderKeep(); });
   document.querySelectorAll("[data-follow]").forEach(btn => btn.onclick = () => { if(S.bookedInfo) return; S.follow = btn.dataset.follow; S.slotPick = null; S.booking = null; loadSlots(S.follow); });
   document.querySelectorAll("[data-slot]").forEach(btn => btn.onclick = () => { const s = S.slots.list[+btn.dataset.slot]; S.slotPick = s; S.booking = null; renderKeep(); });

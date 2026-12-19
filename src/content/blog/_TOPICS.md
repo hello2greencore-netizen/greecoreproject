@@ -78,3 +78,4 @@ Water heaters
 - [x] Why does my hot water smell like rotten eggs? Causes and fixes
 - [x] Gas water heater pilot light keeps going out? Common causes and fixes
 - [x] Water heater leaking? What to do first and where the leak is coming from
+- [x] What temperature should your water heater be set to?

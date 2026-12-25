@@ -83,3 +83,4 @@ Water heaters
 - [x] Gas water heater pilot light keeps going out? Common causes and fixes
 - [x] Water heater leaking? What to do first and where the leak is coming from
 - [x] What temperature should your water heater be set to?
+- [x] Tankless water heater not getting hot enough? Winter causes and fixes

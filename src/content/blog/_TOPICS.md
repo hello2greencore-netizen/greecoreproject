@@ -41,6 +41,7 @@ Napa and Solano expansion (link each post to its town page; about 1 in 3 posts f
 - [x] AC tune-up before summer: a Solano County checklist
 - [x] Furnace replacement in north Vallejo: gas furnace or heat pump?
 - [x] Heat pump installation in Fairfield and Green Valley: what to know
+- [x] Furnace short cycling in Napa: why it keeps turning on and off
 
 Customer questions
 - [x] How long does a heat pump installation take?

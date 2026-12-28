@@ -86,3 +86,4 @@ Water heaters
 - [x] Water heater leaking? What to do first and where the leak is coming from
 - [x] What temperature should your water heater be set to?
 - [x] Tankless water heater not getting hot enough? Winter causes and fixes
+- [x] Why does hot water take so long to reach the tap? Causes and fixes

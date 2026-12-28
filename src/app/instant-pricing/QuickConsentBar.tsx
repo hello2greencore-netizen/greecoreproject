@@ -46,8 +46,7 @@ export function QuickConsentBar() {
     (window as CBWindow).Cookiebot?.submitCustomConsent?.(true, true, true);
     setShow(false);
   };
-  // Cookiebot counts any click as consent while the visitor hasn't answered yet (implied consent), and that
-  // can land right after our opt-out. So we record the opt-out again a moment later to make sure it sticks.
+  // Records the opt-out, then checks again a moment later in case anything else changed it.
   const optOut = () => {
     const submit = () => (window as CBWindow).Cookiebot?.submitCustomConsent?.(true, false, false);
     submit();
@@ -63,8 +62,10 @@ export function QuickConsentBar() {
     setShow(false);
   };
 
-  // Cookiebot's implied-consent click handler stops clicks before they reach React's onClick, so the buttons
-  // get plain click listeners directly. These run first, before Cookiebot sees the click.
+  // Until the visitor answers, Cookiebot grabs every click on the page (as "implied consent") and stops it
+  // before it reaches the button. So we catch clicks on our three buttons first, at the window level during
+  // the capture phase, handle them, and stop them there. Cookiebot never sees them, so a "Do Not Sell or
+  // Share" tap is never mistaken for consent.
   const okBtn = useRef<HTMLButtonElement>(null);
   const optOutBtn = useRef<HTMLButtonElement>(null);
   const settingsBtn = useRef<HTMLButtonElement>(null);
@@ -72,13 +73,20 @@ export function QuickConsentBar() {
   handlers.current = { ok, optOut, settings };
   useEffect(() => {
     if (!show) return;
-    const pairs: [HTMLButtonElement | null, () => void][] = [
-      [okBtn.current, () => handlers.current.ok()],
-      [optOutBtn.current, () => handlers.current.optOut()],
-      [settingsBtn.current, () => handlers.current.settings()],
-    ];
-    pairs.forEach(([el, fn]) => el?.addEventListener("click", fn));
-    return () => pairs.forEach(([el, fn]) => el?.removeEventListener("click", fn));
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      const pick = (el: HTMLButtonElement | null) => !!el && !!target && el.contains(target);
+      let action: (() => void) | null = null;
+      if (pick(okBtn.current)) action = handlers.current.ok;
+      else if (pick(optOutBtn.current)) action = handlers.current.optOut;
+      else if (pick(settingsBtn.current)) action = handlers.current.settings;
+      if (!action) return;
+      e.preventDefault();
+      e.stopPropagation();
+      action();
+    };
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
   }, [show]);
 
   return (

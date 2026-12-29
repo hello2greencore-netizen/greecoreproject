@@ -25,6 +25,7 @@ Local keyword posts (city + service)
 - [x] Heating and cooling an ADU in Santa Rosa: mini split options
 - [x] Duct repair and replacement in Rohnert Park and Cotati: signs your ducts are the problem
 - [x] Furnace tune-up in Santa Rosa: a winter checklist
+- [x] Furnace blowing cold air in Novato: causes and what to check first
 
 Napa and Solano expansion (link each post to its town page; about 1 in 3 posts for the first 3 months)
 - [x] AC replacement in Vacaville: sizing a system for 100-degree summers

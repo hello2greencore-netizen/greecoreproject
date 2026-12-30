@@ -65,6 +65,7 @@ Customer questions
 - [x] Heat pump running constantly in winter: when it's normal and when it's not
 - [x] Why is my heating bill so high this winter? North Bay causes and fixes
 - [x] Mini split not heating: winter causes and what to check first
+- [x] Should you replace your furnace and AC at the same time?
 
 Rebates and programs (check current program pages before writing)
 - [x] TECH Clean California heat pump incentives: how they work

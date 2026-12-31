@@ -75,6 +75,7 @@ Rebates and programs (check current program pages before writing)
 - [x] Federal tax credits ended in 2025: what incentives are left in 2026?
 - [x] How Green Core handles rebate paperwork for you
 - [x] Bay Area gas water heater rule delayed to 2028: what North Bay homeowners should know
+- [x] PG&E Electric Home rate plan (E-ELEC): is it right for a heat pump home?
 
 Water heaters
 - [x] SANCO2 heat pump water heater: why we like it

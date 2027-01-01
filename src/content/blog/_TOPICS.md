@@ -90,3 +90,4 @@ Water heaters
 - [x] What temperature should your water heater be set to?
 - [x] Tankless water heater not getting hot enough? Winter causes and fixes
 - [x] Why does hot water take so long to reach the tap? Causes and fixes
+- [x] Water heater making noise? What popping, rumbling, and hissing mean
